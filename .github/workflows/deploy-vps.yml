@@ -95,10 +95,10 @@ jobs:
           echo "================================================================================"
           echo "Build & Test Quality Gate completed successfully with 100% PASS."
           echo ""
-          echo "To enable zero-touch continuous deployment to the production VPS (100.94.160.6),"
+          echo "To enable zero-touch continuous deployment to the production VPS (<VPS_TAILSCALE_IP>),"
           echo "please configure the following repository secrets in GitHub Actions Settings:"
           echo "  - TAILSCALE_AUTHKEY : Ephemeral or reusable auth key for Tailscale mesh VPN"
-          echo "  - VPS_SSH_KEY       : Private SSH key corresponding to root@100.94.160.6"
+          echo "  - VPS_SSH_KEY       : Private SSH key corresponding to root@<VPS_TAILSCALE_IP>"
           echo ""
           echo "Manual production deployment can be executed at any time from local terminal:"
           echo "  ./scripts/deploy-vps.sh"
@@ -117,16 +117,16 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H 100.94.160.6 >> ~/.ssh/known_hosts 2>/dev/null || true
+          ssh-keyscan -H <VPS_TAILSCALE_IP> >> ~/.ssh/known_hosts 2>/dev/null || true
 
       - name: Execute Production Deployment
         if: steps.secrets-gate.outputs.has_secrets == 'true'
         env:
-          VPS_HOST: "100.94.160.6"
+          VPS_HOST: "<VPS_TAILSCALE_IP>"
           VPS_USER: "root"
           VPS_SSH_KEY: "${HOME}/.ssh/id_ed25519"
           VPS_APP_DIR: "/opt/apps/hoc-nhung"
-          HEALTH_URL: "https://hocnhung.apexdev.website/health"
+          HEALTH_URL: "https://hocnhung.fuqtix.com/health"
         run: |
           chmod +x scripts/deploy-vps.sh scripts/backup-sqlite.sh
           ./scripts/deploy-vps.sh --skip-tests

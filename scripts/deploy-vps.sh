@@ -8,14 +8,14 @@
 #   3. Triggers pre-deploy remote database backup on VPS via scripts/backup-sqlite.sh.
 #   4. Syncs code and compiled assets to VPS /opt/apps/hoc-nhung/ via rsync (safely excluding data/).
 #   5. Rebuilds and restarts container: `docker compose -f docker-compose.vps.yml up -d --build`.
-#   6. Runs live health-checks against https://hocnhung.apexdev.website/health and validates boot time.
+#   6. Runs live health-checks against https://hocnhung.fuqtix.com/health and validates boot time.
 #
 # Environment variables:
-#   VPS_HOST       - Tailscale IP / hostname of VPS (default: 100.94.160.6)
+#   VPS_HOST       - Tailscale IP / hostname of VPS (default: <VPS_TAILSCALE_IP>)
 #   VPS_USER       - SSH user (default: root)
 #   VPS_SSH_KEY    - Path to SSH private key (default: ~/.ssh/id_ed25519)
 #   VPS_APP_DIR    - Target app directory on VPS (default: /opt/apps/hoc-nhung)
-#   HEALTH_URL     - Public or internal health endpoint (default: https://hocnhung.apexdev.website/health)
+#   HEALTH_URL     - Public or internal health endpoint (default: https://hocnhung.fuqtix.com/health)
 #   SKIP_TESTS     - Set to 1 to skip local test suite (default: 0)
 #   SKIP_BACKUP    - Set to 1 to skip pre-deploy backup (default: 0)
 #   DRY_RUN        - Set to 1 for dry run mode (default: 0)
@@ -27,12 +27,12 @@
 set -euo pipefail
 
 # Configuration defaults
-VPS_HOST="${VPS_HOST:-100.94.160.6}"
+VPS_HOST="${VPS_HOST:-<VPS_TAILSCALE_IP>}"
 VPS_USER="${VPS_USER:-root}"
 VPS_SSH_KEY="${VPS_SSH_KEY:-$HOME/.ssh/id_ed25519}"
 VPS_APP_DIR="${VPS_APP_DIR:-/opt/apps/hoc-nhung}"
-HEALTH_URL="${HEALTH_URL:-https://hocnhung.apexdev.website/health}"
-SESSION_URL="${SESSION_URL:-https://hocnhung.apexdev.website/api/auth/session}"
+HEALTH_URL="${HEALTH_URL:-https://hocnhung.fuqtix.com/health}"
+SESSION_URL="${SESSION_URL:-https://hocnhung.fuqtix.com/api/auth/session}"
 MAX_HEALTHCHECK_ATTEMPTS="${MAX_HEALTHCHECK_ATTEMPTS:-30}"
 HEALTHCHECK_INTERVAL="${HEALTHCHECK_INTERVAL:-1}"
 
@@ -273,5 +273,5 @@ else
 fi
 
 log_step "DEPLOYMENT COMPLETED SUCCESSFULLY 🚀"
-log "Application is live at: https://hocnhung.apexdev.website"
+log "Application is live at: https://hocnhung.fuqtix.com"
 exit 0
